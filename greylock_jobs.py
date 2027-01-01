@@ -182,7 +182,7 @@ def forge():
     out = []
     for txt in re.findall(r"<a[^>]*>(.*?)</a>", h, re.S):
         t = clean(txt)
-        m = re.match(r"(.+?)\s+(San Francisco|New York|Remote|[A-Z][a-z]+(?: [A-Z][a-z]+)?)\s+Apply$", t)
+        m = re.match(r"(.+?)\s+(San Francisco|New York|Remote|[A-Z][a-z]+(?: [A-Z][a-z]+)?)\s+Apply(?:\s*↗)?$", t)
         if m:
             out.append(job("Forge", m.group(1), m.group(2), page, key=f"Forge|{m.group(1)}"))
     return out
